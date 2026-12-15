@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDXPlus 贝叶斯诊断实验</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">DDX<span>+</span> <small>知识推理实验室</small></a>
+      <nav aria-label="页面导航"><a href="#lab">病例推理</a><a href="#evaluation">留出集评估</a></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <div class="intro">
+      <div>
+        <h1>贝叶斯疾病诊断</h1>
+        <p>逐项加入合成病例的证据，观察 49 种疾病的后验排序。</p>
+      </div>
+      <dl class="stats">
+        <div><dt>训练病例</dt><dd id="n-train">—</dd></div>
+        <div><dt>疾病类别</dt><dd id="n-labels">—</dd></div>
+        <div><dt>二元证据</dt><dd id="n-features">—</dd></div>
+      </dl>
+    </div>
+    <p id="model-error" class="card" hidden>模型尚未加载。请确认 model.js 与 index.html 位于同一目录。</p>
+    <div id="lab" class="workbench">
+      <section class="card" aria-labelledby="evidence-heading">
+        <div class="card-head">
+          <div><h2 id="evidence-heading">病例与证据</h2><p id="case-meta"></p></div>
+          <button id="clear" type="button" class="text-button">清空</button>
+        </div>
+        <div class="stages" role="group" aria-label="预设证据阶段">
+          <button type="button" data-stage="prior">先验</button>
+          <button type="button" data-stage="initial">首条证据</button>
+          <button type="button" data-stage="second">加入复视</button>
+          <button type="button" data-stage="all">全部阳性</button>
+        </div>
+        <div id="evidence-list" class="evidence-list"></div>
+        <form id="add-evidence" class="add-evidence">
+          <label for="search">补充或模拟一项证据</label>
+          <div>
+            <input id="search" list="feature-options" required autocomplete="off" placeholder="输入证据编号或关键词">
+            <datalist id="feature-options"></datalist>
+            <button type="submit">添加</button>
+          </div>
+          <p id="input-message" role="status"></p>
+        </form>
+      </section>
+      <section class="card output" aria-labelledby="posterior-heading">
+        <div class="card-head">
+          <div><h2 id="posterior-heading">疾病后验</h2><p id="model-status" role="status"></p></div>
+          <span class="method">变量消元</span>
+        </div>
+        <div class="legend"><span class="legend-key"></span> 后验 <span class="prior-key"></span> 先验</div>
+        <ol id="ranking" class="ranking" aria-label="按概率排序的疾病列表"></ol>
+        <button type="button" id="toggle-ranking" class="text-button" aria-controls="ranking" aria-expanded="false">查看全部 49 类</button>
+        <details class="reference"><summary>查看病例的原始标签</summary><p id="case-label"></p></details>
+      </section>
+    </div>
+    <section class="card details-card" aria-labelledby="trace-heading">
+      <div class="card-head"><div><h2 id="trace-heading">推理过程与条件概率</h2><p id="trace-info"></p></div></div>
+      <details id="trace">
+        <summary>检查概率表与归一化</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">疾病</th><th scope="col">训练数</th><th scope="col">先验</th><th scope="col" id="trace-conditional">最近一项似然</th><th scope="col">权重 w</th></tr></thead>
+          <tbody id="trace-rows"></tbody>
+        </table></div>
+      </details>
+    </section>
+    <section id="evaluation" class="card details-card" aria-labelledby="evaluation-heading">
+      <div class="card-head"><div><h2 id="evaluation-heading">留出集评估</h2><p id="test-notes"></p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">可用输入</th><th scope="col">Top-1</th><th scope="col">Top-3</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table></div>
+    </section>
+    <footer>合成病例教学实验。页面概率为模型计算结果，仅供课程学习。</footer>
+  </main>
+</body>
+</html>
