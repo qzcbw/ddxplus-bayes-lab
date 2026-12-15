@@ -4,8 +4,16 @@
 
 项目按课程教程的星形贝叶斯网络从零实现。疾病是唯一的父节点，208 个二元证据在给定疾病的条件下独立。每张条件概率表由训练计数加一平滑得到。给定部分证据时，未观测的叶节点对两个值求和，其因子为 1。实现对保留项的概率取对数相加，再平移和归一化。
 
+## 实验资源
+
+- [实验报告（Word）](docs/experiment-report.docx)
+- [只输入首条证据的运行截图](screenshots/01-initial-evidence.jpg)
+- [加入复视证据后的运行截图](screenshots/02-two-evidences.jpg)
+- [训练和评估脚本](train.py)与[离线模型参数](model.js)
+
 ## 从原始压缩包重建
 
+从 [DDXPlus 官方下载页](https://mila-iqia.github.io/ddxplus/#access)下载英文版的 `release_evidences.json`、`release_conditions.json`、`release_train_patients.zip` 和 `release_test_patients.zip`。将两个病例压缩包中的 CSV 分别改名为 `train.csv` 和 `test.csv`，与两份 JSON 一起压缩成 `ddxplus-raw.zip`。运行训练脚本时将该压缩包作为第一个参数。
 
 训练脚本使用 Python 3.9+ 标准库，逐行读取压缩包的 `train.csv` 和 `test.csv`。随附模型的训练集为 1,025,602 条，测试集为 134,529 条，包含全部 49 个疾病标签。仅取证据字典中标为 `B` 的 208 个原始字段。训练时按字段是否出现在 `EVIDENCES` 中计数，查询时将缺省字段边缘化。类别、多选、年龄和性别不参与建模。
 
